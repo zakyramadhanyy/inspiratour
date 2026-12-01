@@ -9,7 +9,7 @@
   <link rel="icon" href="data:,">
   <link rel="preload" href="assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/css/site.css">
-  <script>document.documentElement.classList.add('js');</script>
+  <script>document.documentElement.classList.add('js');try{sessionStorage.setItem('inspira-boarded','1')}catch(e){}</script>
   <script src="assets/js/gsap.min.js" defer></script>
   <script src="assets/js/ScrollTrigger.min.js" defer></script>
   <script src="assets/js/lenis.min.js" defer></script>
@@ -170,7 +170,23 @@
 
     <section class="ready" aria-label="Plan a trip">
       <div class="ready__bg px" style="--p:4; --pos:50% 60%"><img src="assets/img/lake.webp" width="2200" height="1260" alt="Tasco group on an Inspira Tour trip beside a lake in Japan" loading="lazy"></div>
-      <div class="wrap ready__over"><div class="ready__card"><p>Ready to adventure and enjoy premium trip</p><a class="btn" href="contact.html">Explore More</a></div></div>
+      <div class="wrap ready__over"><div class="ready__card pass" data-reveal>
+        <div class="pass__main">
+          <p class="pass__label">Boarding pass</p>
+          <p class="pass__q">Ready to adventure and enjoy premium trip</p>
+          <dl class="pass__meta">
+            <div><dt>Passenger</dt><dd>You and your team</dd></div>
+            <div><dt>From</dt><dd>Your office</dd></div>
+            <div><dt>To</dt><dd>Somewhere inspiring</dd></div>
+            <div><dt>Seat</dt><dd>Window, obviously</dd></div>
+          </dl>
+        </div>
+        <div class="pass__stub">
+          <span class="pass__code" aria-hidden="true"></span>
+          <span class="stamp" aria-hidden="true"><small>Inspira Tour</small><b>Cleared for<br>takeoff</b></span>
+          <a class="btn btn--fly" href="contact.html">Plan your trip with us</a>
+        </div>
+      </div></div>
     </section>
   </main>
 
@@ -217,7 +233,7 @@
           </ul>
         </nav>
       </div>
-      <p class="legal">© 2023 Inspiratour. All Rights Reserved</p>
+      <p class="legal"><span>Thanks for flying Inspira Tour. Please take all your memories with you.</span><span>© 2023 Inspiratour. All Rights Reserved</span></p>
     </div>
   </footer>
   <dialog class="box player dark" id="player" aria-label="Trip video" data-lenis-prevent>

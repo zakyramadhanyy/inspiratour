@@ -8,7 +8,7 @@
   <meta name="theme-color" content="#F6F4EC">
   <link rel="icon" href="data:,">
   <link rel="preload" href="assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <script>document.documentElement.classList.add('js');</script>
+  <script>document.documentElement.classList.add('js');try{if(!sessionStorage.getItem('inspira-boarded')&&!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('boarding');sessionStorage.setItem('inspira-boarded','1')}catch(e){}</script>
   <script src="assets/js/gsap.min.js" defer></script>
   <script src="assets/js/ScrollTrigger.min.js" defer></script>
   <script src="assets/js/lenis.min.js" defer></script>
@@ -16,6 +16,30 @@
   <link rel="stylesheet" href="assets/css/site.css">
 </head>
 <body id="top">
+  <svg class="sprite" width="0" height="0" aria-hidden="true"><defs><g id="cloud"><circle cx="52" cy="52" r="18"/><circle cx="88" cy="40" r="28"/><circle cx="128" cy="44" r="24"/><circle cx="158" cy="56" r="14"/><rect x="34" y="50" width="138" height="20" rx="10"/><rect x="38" y="58" width="130" height="12" rx="6" style="fill:var(--cloud-shade)"/></g></defs></svg>
+  <div class="board" data-board>
+    <img class="board__logo" src="assets/img/logo.webp" width="640" height="121" alt="">
+    <div class="board__win" aria-hidden="true">
+      <div class="board__sky">
+        <div class="board__clouds board__clouds--far">
+          <svg viewBox="0 0 200 80" style="--x:2%;--y:12%;--w:22%"><use href="#cloud"/></svg>
+          <svg viewBox="0 0 200 80" style="--x:24%;--y:30%;--w:17%"><use href="#cloud"/></svg>
+          <svg viewBox="0 0 200 80" style="--x:40%;--y:8%;--w:20%"><use href="#cloud"/></svg>
+          <svg viewBox="0 0 200 80" style="--x:58%;--y:26%;--w:16%"><use href="#cloud"/></svg>
+        </div>
+        <div class="board__clouds board__clouds--near">
+          <svg viewBox="0 0 200 80" style="--x:-6%;--y:50%;--w:34%"><use href="#cloud"/></svg>
+          <svg viewBox="0 0 200 80" style="--x:20%;--y:68%;--w:30%"><use href="#cloud"/></svg>
+          <svg viewBox="0 0 200 80" style="--x:38%;--y:42%;--w:28%"><use href="#cloud"/></svg>
+          <svg viewBox="0 0 200 80" style="--x:56%;--y:62%;--w:32%"><use href="#cloud"/></svg>
+          <svg viewBox="0 0 200 80" style="--x:74%;--y:46%;--w:30%"><use href="#cloud"/></svg>
+        </div>
+      </div>
+      <span class="board__shade"></span>
+    </div>
+    <p class="board__pa" aria-hidden="true"><b>Captain speaking:</b> seatbelts on, we land on the homepage in two seconds.</p>
+    <button class="board__skip" type="button" data-board-skip>Skip intro</button>
+  </div>
   <a class="skip" href="#main">Skip to content</a>
 
   <header class="bar">
@@ -70,11 +94,17 @@
       <div class="hero__in" data-layer="text">
         <b>Tour &amp; Travels</b>
         <p>The best incentive house in Indonesia.<br>The catalyst to your business empowerment.</p>
-        <a class="btn" href="contact.html">Let’s Get Started</a>
+        <a class="btn btn--fly" href="contact.html">Plan your trip with us</a>
       </div>
     </section>
 
     <section class="sheet about" id="about" aria-labelledby="say">
+      <div class="edge-clouds" aria-hidden="true">
+        <svg viewBox="0 0 200 80" style="--x:5%;--w:220px" data-cloud="-50"><use href="#cloud"/></svg>
+        <svg viewBox="0 0 200 80" style="--x:15%;--w:140px" data-cloud="30"><use href="#cloud"/></svg>
+        <svg viewBox="0 0 200 80" style="--x:72%;--w:170px" data-cloud="40"><use href="#cloud"/></svg>
+        <svg viewBox="0 0 200 80" style="--x:83%;--w:250px" data-cloud="-60"><use href="#cloud"/></svg>
+      </div>
       <div class="wrap">
         <h2 class="say" id="say">Inspira Tour <i><img src="assets/img/inspire-1.webp" width="480" height="327" alt=""></i> is an incentive house. A&nbsp;travel <i><img src="assets/img/inspire-2.webp" width="480" height="320" alt=""></i> agency specialising in corporate <i><img src="assets/img/inspire-3.webp" width="480" height="320" alt=""></i> tour <span style="white-space:nowrap">management <i><img style="object-position:0 20%" src="assets/img/inspire-4.webp" width="480" height="337" alt=""></i></span></h2>
         <div class="what">
@@ -145,23 +175,40 @@
     </section>
 
     <section class="wrap mission" aria-labelledby="mission-t">
-      <h2 class="h2" id="mission-t" data-words>Mission</h2>
-      <ul data-stagger>
-        <li>Total assistance and dedication</li>
-        <li>Giving out the “WOW Factor”</li>
-        <li>Delivering service-excellence</li>
-        <li>Create an Inspiring Journey</li>
-        <li>Maximising the clients’ trust</li>
-        <li>Superior product</li>
-        <li>Exceptional creativity</li>
-        <li>High value service</li>
-        <li>Excellent client loyalty</li>
+      <div class="mission__h">
+        <div>
+          <h2 class="h2" id="mission-t" data-words>Mission</h2>
+          <p class="mission__lead">Everything we pack for every trip. Go on, tick them off.</p>
+        </div>
+        <div class="bag" data-bag hidden>
+          <svg class="bag__icon" viewBox="0 0 64 60" aria-hidden="true"><rect class="bag__handle" x="22" y="3" width="20" height="12" rx="5"/><rect class="bag__shell" x="5" y="13" width="54" height="43" rx="9"/><rect class="bag__fill" x="8" y="16" width="48" height="37" rx="6"/><path class="bag__strap" d="M20 13v43M44 13v43"/></svg>
+          <div>
+            <p class="bag__count" aria-live="polite" data-bag-count>0 of 9 packed</p>
+            <button class="btn btn--quiet btn--s" type="button" data-unpack hidden>Unpack</button>
+          </div>
+        </div>
+      </div>
+      <ul class="pack" data-stagger data-pack>
+        <li><label class="pack__i"><input type="checkbox"><span>Total assistance and dedication</span></label></li>
+        <li><label class="pack__i"><input type="checkbox"><span>Giving out the “WOW Factor”</span></label></li>
+        <li><label class="pack__i"><input type="checkbox"><span>Delivering service-excellence</span></label></li>
+        <li><label class="pack__i"><input type="checkbox"><span>Create an Inspiring Journey</span></label></li>
+        <li><label class="pack__i"><input type="checkbox"><span>Maximising the clients’ trust</span></label></li>
+        <li><label class="pack__i"><input type="checkbox"><span>Superior product</span></label></li>
+        <li><label class="pack__i"><input type="checkbox"><span>Exceptional creativity</span></label></li>
+        <li><label class="pack__i"><input type="checkbox"><span>High value service</span></label></li>
+        <li><label class="pack__i"><input type="checkbox"><span>Excellent client loyalty</span></label></li>
       </ul>
+      <div class="pack__done" data-pack-done hidden>
+        <p>All packed. We bring these on every trip anyway.</p>
+        <a class="btn btn--fly" href="contact.html">Plan your trip with us</a>
+      </div>
     </section>
 
     <section class="acts" id="activities" aria-labelledby="acts-t">
       <div class="wrap acts__g">
         <div class="acts__frame" aria-hidden="true" data-acts-frame>
+          <span class="stamp stamp--pick" aria-hidden="true" data-pick-stamp hidden><small>Captain’s pick</small><b data-pick-name></b></span>
           <img class="is-on" src="assets/img/activities/aurora.webp" width="473" height="709" alt="" loading="lazy">
           <img src="assets/img/activities/dogsled.webp" width="1146" height="900" alt="" loading="lazy">
           <img src="assets/img/activities/funicular.webp" width="640" height="480" alt="" loading="lazy">
@@ -175,7 +222,11 @@
           <img src="assets/img/activities/gala-dinner.webp" width="1200" height="801" alt="" loading="lazy">
         </div>
         <div>
-          <h2 class="h2" id="acts-t" data-words>Popular Activities</h2>
+          <div class="acts__h">
+            <h2 class="h2" id="acts-t" data-words>Popular Activities</h2>
+            <button class="btn btn--quiet btn--s pick" type="button" data-pick hidden>Can’t decide? Let the captain pick</button>
+            <p class="pick__out" aria-live="polite" data-pick-out></p>
+          </div>
           <ul class="acts__list" data-acts>
             <li><button class="act" type="button" aria-current="true"><img class="act__thumb" src="assets/img/activities/aurora.webp" width="473" height="709" alt="" loading="lazy"><b>Aurora Hunting</b><span>Wildlife</span></button></li>
             <li><button class="act" type="button"><img class="act__thumb" src="assets/img/activities/dogsled.webp" width="1146" height="900" alt="" loading="lazy"><b>Dogsled</b><span>Wildlife</span></button></li>
@@ -213,12 +264,35 @@
 
     <section class="ready" aria-label="Plan a trip">
       <div class="ready__bg px" style="--p:4; --pos:50% 60%"><img src="assets/img/alpine.webp" width="2200" height="1260" alt="Sanken group on an Inspira Tour trip in front of the snow walls of the Japan Alpine Route" loading="lazy"></div>
-      <div class="wrap ready__over"><div class="ready__card"><p>Ready to adventure and enjoy premium trip</p><a class="btn" href="inspiration.html">Explore More</a></div></div>
+      <div class="wrap ready__over"><div class="ready__card pass" data-reveal>
+        <div class="pass__main">
+          <p class="pass__label">Boarding pass</p>
+          <p class="pass__q">Ready to adventure and enjoy premium trip</p>
+          <dl class="pass__meta">
+            <div><dt>Passenger</dt><dd>You and your team</dd></div>
+            <div><dt>From</dt><dd>Your office</dd></div>
+            <div><dt>To</dt><dd>Somewhere inspiring</dd></div>
+            <div><dt>Seat</dt><dd>Window, obviously</dd></div>
+          </dl>
+        </div>
+        <div class="pass__stub">
+          <span class="pass__code" aria-hidden="true"></span>
+          <span class="stamp" aria-hidden="true"><small>Inspira Tour</small><b>Cleared for<br>takeoff</b></span>
+          <a class="btn btn--fly" href="inspiration.html">See the trips we have run</a>
+        </div>
+      </div></div>
     </section>
 
     <section class="sheet places" id="places" aria-labelledby="places-t">
       <div class="wrap">
-        <h2 class="h2" id="places-t" data-words>Go Exotic Places</h2>
+        <div class="places__h">
+          <h2 class="h2" id="places-t" data-words>Go Exotic Places</h2>
+          <svg class="trail" viewBox="0 0 640 120" aria-hidden="true" data-trail>
+            <defs><mask id="trail-mask" maskUnits="userSpaceOnUse" x="-20" y="-20" width="680" height="160"><path class="trail__draw" d="M10 98C110 104 170 44 248 52 328 60 334 112 292 108 250 104 262 48 344 40 432 31 520 66 600 30"/></mask></defs>
+            <path class="trail__line" d="M10 98C110 104 170 44 248 52 328 60 334 112 292 108 250 104 262 48 344 40 432 31 520 66 600 30" mask="url(#trail-mask)"/>
+            <g class="trail__plane"><path d="M14 0-12-9-6 0Z"/><path class="trail__fold" d="M14 0-6 0-3 8Z"/></g>
+          </svg>
+        </div>
         <ul class="places__row">
           <li class="place" data-drift="18"><a href="gallery.html#asia"><div class="ring"><div class="win px" style="--p:9; --pos:50% 60%"><img src="assets/img/asia.webp" width="736" height="1104" alt="Mount Fuji behind a red pagoda" loading="lazy"><span class="shade"></span></div></div><p><small>Travel to</small><strong>Asia</strong></p></a></li>
           <li class="place" data-drift="54"><a href="gallery.html#australia"><div class="ring"><div class="win px" style="--p:9; --pos:62% 50%"><img src="assets/img/australia.webp" width="1068" height="561" alt="Sydney Harbour Bridge at dusk" loading="lazy"><span class="shade"></span></div></div><p><small>Travel to</small><strong>Australia</strong></p></a></li>
@@ -239,6 +313,7 @@
         </div>
         <div class="view">
           <figure>
+            <span class="stamp stamp--view" aria-hidden="true" data-view-stamp><small>Inspira Tour</small><b data-view-region>Asia</b></span>
             <img src="assets/img/trips/asia-01.webp" width="1400" height="933" alt="Sanken group, Japan Alpine Route" loading="lazy" data-view>
             <figcaption><p aria-live="polite"><b data-view-t>Sanken</b><span data-view-s>Japan Alpine Route</span></p>
               <div class="view__ctrl">
@@ -295,11 +370,14 @@
         <div class="ring" data-drift="40"><div class="win px" style="--p:10; --pos:50% 40%"><img src="assets/img/yunnan.webp" width="800" height="1114" alt="Sanken group on an Inspira Tour trip below a pagoda in Yunnan" loading="lazy"></div></div>
         <div>
           <div class="facts__h"><h2 class="h2" id="facts-t" data-words>Achievements</h2><p>Company Fact</p></div>
+          <div class="arrivals" data-arrivals>
+          <p class="arrivals__top" aria-hidden="true"><span>Arrivals</span><span>Gate: Inspira</span></p>
           <dl>
-            <div><dt>Happy Traveler</dt><dd class="num"><span data-count="3500">3500</span>+</dd></div>
-            <div><dt>Corporate Clients</dt><dd class="num"><span data-count="120">120</span>+</dd></div>
-            <div><dt>Destination Visited</dt><dd class="num"><span data-count="62">62</span>k+</dd></div>
+            <div><dt>Happy Traveler</dt><dd class="num" data-flap>3500+</dd></div>
+            <div><dt>Corporate Clients</dt><dd class="num" data-flap>120+</dd></div>
+            <div><dt>Destination Visited</dt><dd class="num" data-flap>62k+</dd></div>
           </dl>
+          </div>
         </div>
       </div>
     </section>
@@ -388,7 +466,7 @@
           </ul>
         </nav>
       </div>
-      <p class="legal">© 2023 Inspiratour. All Rights Reserved</p>
+      <p class="legal"><span>Thanks for flying Inspira Tour. Please take all your memories with you.</span><span>© 2023 Inspiratour. All Rights Reserved</span></p>
     </div>
   </footer>
 

@@ -1,3 +1,8 @@
+/* Hallmark · shape: kept · genre: editorial · theme: brand (DESIGN.md, locked) · job: hire · surface: absolute · hero: kept · nav: kept · footer: kept · signature: the cabin window every photo is seen through
+ * axes: kept · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H4 E4 S4 R3 V4 · weakest: R, the home page keeps its long client-supplied copy; the new sections answer with objects (a packing list, an arrivals board, a captain's pick) instead of more words */
+/* Hallmark · waive 7b · surface: absolute · DESIGN.md names Pure Surface #FFFFFF as the Inspira card and control surface, so white here is the brand's own */
+/* Hallmark · dismissed F15 · the gaps belong to the kept layout of the existing home sections; this pass reworked three sections and added no new column gap */
 @font-face { font-family: Archivo; src: url('../fonts/archivo-latin.woff2') format('woff2'); font-weight: 400 700; font-stretch: 75% 125%; font-display: swap; }
 
 /* Green and lime are sampled from the logo; forest and neutrals are DESIGN.md section 02. */
@@ -18,10 +23,28 @@
   --win: 46% / 33%;
   --gutter: 64px;
   --ease: cubic-bezier(.2, .7, .2, 1);
+  --ink-2: #2b2e28;
+  /* Cabin, sky and route colours used by the boarding intro and the travel details. */
+  --cabin: #eeebe2;
+  --cabin-bezel: #e3dfd3;
+  --cabin-bezel-line: #d3cfc2;
+  --blind: #f1eee4;
+  --blind-grip: #d3d0c3;
+  --sky-top: #5f8199;
+  --sky-mid: #9fbccc;
+  --sky-low: #dbe6ea;
+  --cloud-shade: #e4ecf0;
+  --trail-ink: #8a8e84;
+  --ink-line: #3a3d36;
+  --on-ink-muted: #b8bcb2;
+  --tick: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M2.5 8.5 6.2 12 13.5 4' fill='none' stroke='%23000' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  --lift: 0 1px 2px rgb(27 29 25 / .05), 0 16px 36px -20px rgb(27 29 25 / .32);
+  /* Fine static film grain: evens out client photos shot on many different cameras. */
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 1.6 -.55'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
 *, *::before, *::after { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; scroll-padding-top: 112px; }
+html { -webkit-text-size-adjust: 100%; scroll-padding-top: 112px; overflow-x: clip; }
 body { margin: 0; background: var(--canvas); color: var(--ink); font: 400 17px/1.6 Archivo, system-ui, sans-serif; -webkit-font-smoothing: antialiased; overflow-x: clip; }
 img, svg { display: block; max-width: 100%; }
 img { height: auto; }
@@ -36,7 +59,7 @@ em { font-style: normal; }
 .dark :focus-visible { outline-color: var(--lime); }
 
 .wrap { width: min(100% - 2 * var(--gutter), 1312px); margin-inline: auto; }
-.h2 { font-size: clamp(31px, 3.06vw, 44px); line-height: 1.08; font-weight: 600; font-stretch: 112%; letter-spacing: -.03em; text-wrap: balance; }
+.h2 { font-size: clamp(31px, 3.06vw, 44px); line-height: 1.08; font-weight: 600; font-stretch: 122%; letter-spacing: -.03em; text-wrap: balance; }
 .num { font-weight: 400; font-stretch: 112%; letter-spacing: -.06em; line-height: .86; font-variant-numeric: tabular-nums; }
 .skip { position: fixed; top: 8px; left: 8px; z-index: 100; padding: 12px 20px; background: var(--ink); color: #fff; border-radius: 12px; transform: translateY(-200%); }
 .skip:focus { transform: none; }
@@ -66,7 +89,7 @@ html.lenis, html.lenis body { height: auto; }
 .lenis.lenis-stopped { overflow: clip; }
 
 /* Navigation bar */
-.bar { position: fixed; z-index: 60; top: 16px; left: 50%; translate: -50% 0; width: min(100% - 48px, 1376px); display: flex; align-items: center; justify-content: space-between; gap: 24px; height: 68px; padding: 0 10px 0 24px; background: var(--white); border: 1px solid var(--line); border-radius: 22px; }
+.bar { box-shadow: var(--lift); position: fixed; z-index: 60; top: 16px; left: 50%; translate: -50% 0; width: min(100% - 48px, 1376px); display: flex; align-items: center; justify-content: space-between; gap: 24px; height: 68px; padding: 0 10px 0 24px; background: var(--white); border: 1px solid var(--line); border-radius: 22px; }
 .bar__logo { display: flex; align-items: center; min-height: 44px; }
 .bar__logo img { width: 166px; }
 .nav { display: none; }
@@ -110,7 +133,6 @@ html.lenis, html.lenis body { height: auto; }
 .hero__in p { font-size: clamp(20px, 1.94vw, 28px); line-height: 1.3; font-weight: 600; letter-spacing: -.06em; text-shadow: 0 0 24px rgb(9 27 32 / .55); color:#fff; }
 .hero__in .btn { margin-top: 24px; background: #fff; color: var(--ink); }
 .hero { color: #fff; }
-.hero__in .btn::after { content: "+"; margin-left: 12px; }
 
 
 /* About */
@@ -213,7 +235,7 @@ html.lenis, html.lenis body { height: auto; }
 .ready__bg { position: sticky; top: 0; height: 100vh; min-height: 640px; }
 .ready__over { position: relative; z-index: 5; display: flex; align-items: flex-end; height: 46vh; }
 .ready__card { width: 100%; margin-bottom: -24px; border: 1px solid var(--line); display: flex; align-items: center; justify-content: space-between; gap: 32px; padding: 32px 32px 32px 40px; border-radius: var(--r-l); background: var(--white); }
-.ready__card p { font-size: clamp(28px, 2.9vw, 42px); line-height: 1.08; font-weight: 600; font-stretch: 112%; letter-spacing: -.035em; text-wrap: balance; }
+.ready__card .pass__q { font-size: clamp(28px, 2.9vw, 42px); line-height: 1.08; font-weight: 600; font-stretch: 112%; letter-spacing: -.035em; text-wrap: balance; }
 
 /* Places */
 .places { margin-top: -40px; background: var(--canvas); padding-block: 176px 0; overflow: clip; }
@@ -240,7 +262,7 @@ html.lenis, html.lenis body { height: auto; }
 .tabs button:active { background: var(--line-2); }
 .tabs [aria-selected="true"], .tabs [aria-selected="true"]:hover { background: var(--ink); color: #fff; }
 .view { display: grid; grid-template-columns: 840fr 448fr; gap: 24px; align-items: start; }
-.view figure { border-radius: var(--r-l); overflow: hidden; background: var(--white); border: 1px solid var(--line); }
+.view figure { border-radius: var(--r-l); overflow: hidden; background: var(--white); border: 1px solid var(--line); box-shadow: var(--lift); }
 .view figure img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; background: #dad7ca; }
 .view figcaption { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 18px 18px 18px 24px; line-height: 1.3; }
 .view figcaption b { display: block; font-size: 20px; font-weight: 600; letter-spacing: -.015em; }
@@ -259,7 +281,8 @@ html.lenis, html.lenis body { height: auto; }
 .facts__g { display: grid; grid-template-columns: 380px 1fr; gap: clamp(48px, 9vw, 152px); align-items: center; }
 .facts .ring { aspect-ratio: 380 / 560; }
 .facts .win { height: 100%; }
-.facts__h { display: flex; align-items: baseline; justify-content: space-between; gap: 24px; padding-bottom: 28px; }
+.facts__g > * { min-width: 0; }
+.facts__h { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 24px; padding-bottom: 28px; }
 .facts__h p { color: var(--muted); }
 .facts dl > div { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; padding: 30px 0 34px; border-top: 1px solid var(--line-2); }
 .facts dt { font-size: 18px; padding-bottom: 4px; }
@@ -326,7 +349,7 @@ html.lenis, html.lenis body { height: auto; }
 .foot nav li { break-inside: avoid; }
 .foot nav a { display: block; min-height: 44px; padding-block: 10px; line-height: 1.4; }
 .foot nav a:hover { text-decoration: underline; text-decoration-color: var(--lime); text-decoration-thickness: 2px; text-underline-offset: 5px; }
-.legal { padding-block: 22px 30px; border-top: 1px solid #44705b; font-size: 14px; color: #c3d6cb; }
+.legal { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; padding-block: 22px 30px; border-top: 1px solid #44705b; font-size: 14px; color: #c3d6cb; }
 
 @media (hover: hover) {
   .place:hover .shade { transform: translateY(-101%); }
@@ -456,7 +479,268 @@ html.lenis, html.lenis body { height: auto; }
   .night .ring { width: 150px; height: 210px; }
 }
 
+/* Boarding intro (home, once per session). The window is a hole in the cabin wall:
+   its huge spread shadow is the wall, so scaling it opens onto the real hero underneath. */
+.board { --wall: var(--cabin); --ww: min(64vw, 46svh, 420px); --wh: calc(var(--ww) * 4 / 3); --t: 2.9s; display: none; position: fixed; inset: 0; z-index: 200; overflow: hidden; background: var(--wall); animation: board-out var(--t) linear forwards; }
+.boarding .board { display: block; }
+.board__logo { position: absolute; left: 50%; top: 50%; width: min(220px, 56vw); translate: -50% -50%; opacity: 0; animation: board-logo var(--t) both; }
+.board__win { position: absolute; left: 50%; top: 50%; width: var(--ww); height: var(--wh); margin: calc(var(--wh) / -2) 0 0 calc(var(--ww) / -2); overflow: hidden; border-radius: var(--win); opacity: 0;
+  box-shadow: 0 0 0 2px var(--line-2), 0 0 0 18px var(--cabin-bezel), 0 0 0 19px var(--cabin-bezel-line), 0 0 64px 40px color-mix(in srgb, var(--white) 55%, transparent), 0 0 0 200vmax var(--wall);
+  animation: board-win var(--t) both; }
+/* Recess shadow: sells the window as set into the wall, not drawn on it. */
+.board__win::after { content: ''; position: absolute; inset: 0; z-index: 3; border-radius: inherit; box-shadow: inset 0 12px 26px -8px color-mix(in srgb, var(--ink) 38%, transparent), inset 0 0 0 1px color-mix(in srgb, var(--ink) 12%, transparent); pointer-events: none; }
+/* Muted blue so the sky hands over to the overcast hero photo without a colour jump. */
+.board__sky { position: absolute; inset: 0; background: linear-gradient(var(--sky-top), var(--sky-mid) 55%, var(--sky-low)); animation: board-sky var(--t) both; }
+.board__clouds { position: absolute; top: 0; left: 0; width: 220%; height: 100%; animation: board-drift var(--t) linear both; }
+.board__clouds svg { position: absolute; left: var(--x); top: var(--y); width: var(--w); height: auto; fill: var(--white); }
+.board__clouds--far { opacity: .75; filter: blur(1.5px); --drift: -22%; }
+.board__clouds--near { --drift: -45%; transform-origin: 25% 55%; animation: board-drift var(--t) linear both, board-through var(--t) both; }
+.board__shade { position: absolute; inset: 0; z-index: 2; background: var(--blind); border-bottom: 1px solid var(--line-2); animation: board-shade var(--t) both; }
+.board__shade::after { content: ''; position: absolute; left: 50%; bottom: 16px; width: 48px; height: 7px; margin-left: -24px; border-radius: 7px; background: var(--blind-grip); }
+.board__pa { position: absolute; left: 50%; top: calc(50% + var(--wh) / 2 + 36px); width: min(100% - 48px, 380px); translate: -50% 0; text-align: center; text-wrap: balance; font-size: 15px; line-height: 1.45; color: var(--muted); opacity: 0; animation: board-pa var(--t) both; }
+.board__pa b { display: block; font-weight: 600; color: var(--ink); }
+.board__skip { position: absolute; right: 20px; bottom: max(20px, env(safe-area-inset-bottom)); display: inline-flex; align-items: center; min-height: 44px; padding: 0 20px; border: 1.5px solid var(--ink); border-radius: 14px; font-size: 15px; font-weight: 500; animation: board-skip var(--t) both; transition: background-color .2s, color .2s, transform .2s var(--ease); }
+.board__skip:hover { background: var(--ink); color: var(--white); }
+.board__skip:active { transform: scale(.96); }
+
+@keyframes board-logo {
+  0% { opacity: 0; transform: translateY(10px) scale(.96); animation-timing-function: var(--ease); }
+  16%, 24% { opacity: 1; transform: none; animation-timing-function: ease-in; }
+  32%, 100% { opacity: 0; transform: translateY(-16px); }
+}
+@keyframes board-win {
+  0%, 26% { opacity: 0; scale: .9; animation-timing-function: var(--ease); }
+  40% { opacity: 1; scale: 1; }
+  66% { opacity: 1; scale: 1; animation-timing-function: cubic-bezier(.55, 0, .85, .3); }
+  97%, 100% { opacity: 1; scale: var(--zoom, 12); }
+}
+@keyframes board-shade {
+  0%, 40% { transform: none; animation-timing-function: cubic-bezier(.6, 0, .3, 1); }
+  54%, 100% { transform: translateY(-101%); }
+}
+@keyframes board-drift { from { translate: 0 0; } to { translate: var(--drift, -30%) 0; } }
+@keyframes board-through {
+  0%, 57% { scale: 1; opacity: 1; animation-timing-function: ease-in; }
+  74%, 100% { scale: 2.4; opacity: 0; }
+}
+@keyframes board-sky {
+  0%, 60% { opacity: 1; animation-timing-function: ease-in-out; }
+  74%, 100% { opacity: 0; }
+}
+@keyframes board-pa {
+  0%, 36% { opacity: 0; transform: translateY(6px); animation-timing-function: var(--ease); }
+  44%, 62% { opacity: 1; transform: none; }
+  68%, 100% { opacity: 0; }
+}
+@keyframes board-skip {
+  0%, 8% { opacity: 0; }
+  14%, 62% { opacity: 1; visibility: visible; }
+  67%, 100% { opacity: 0; visibility: hidden; }
+}
+@keyframes board-out {
+  0%, 39.9% { background-color: var(--wall); }
+  40%, 95% { background-color: transparent; opacity: 1; visibility: visible; }
+  100% { background-color: transparent; opacity: 0; visibility: hidden; }
+}
+
+/* Grain over photographs (below the window shade, above the picture). */
+.shot__img { position: relative; }
+.win::after, .px::after, .open__photo::after, .hero::after, .acts__frame::after, .shot__img::after { content: ''; position: absolute; inset: 0; z-index: 1; background: var(--grain); opacity: .16; pointer-events: none; }
+.hero::after { z-index: 2; }
+
+/* Travel details. Each one shows up once, when it is scrolled to or touched; nothing loops. */
+.sprite { position: absolute; width: 0; height: 0; overflow: hidden; }
+
+/* CTA plane: marks the buttons that start a trip or send an enquiry, not every button. */
+.btn--fly, .btn--send { gap: 12px; }
+.btn--fly::after, .btn--send::after { content: ''; flex: none; width: 18px; height: 18px; background: currentColor; -webkit-mask: var(--glyph) center / contain no-repeat; mask: var(--glyph) center / contain no-repeat; }
+.btn--fly { --glyph: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M22 12c0-.9-.7-1.4-1.6-1.4H15L10.2 3H8l2.6 7.6H5.4L3.6 8H2l1.1 4L2 16h1.6l1.8-2.6h5.2L8 21h2.2l4.8-7.6h5.4c.9 0 1.6-.5 1.6-1.4z'/%3E%3C/svg%3E"); }
+.btn--send { --glyph: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M3 20.5 21.5 12 3 3.5l.02 6.6L16 12 3.02 13.9z'/%3E%3C/svg%3E"); }
+
+/* Scroll progress drawn as a flight route along the bottom of the nav bar. */
+.route { position: absolute; left: 22px; right: 22px; bottom: -1px; height: 2px; pointer-events: none; }
+.route::before, .route__done { content: ''; position: absolute; inset: 0; background: repeating-linear-gradient(90deg, var(--line-2) 0 6px, transparent 6px 11px); }
+.route__done { background: repeating-linear-gradient(90deg, var(--green) 0 6px, transparent 6px 11px); clip-path: inset(0 calc(100% - var(--p, 0) * 100%) 0 0); }
+.route::after { content: ''; position: absolute; right: -4px; top: -3px; width: 8px; height: 8px; border-radius: 50%; border: 2px solid var(--ink); background: var(--white); }
+/* The white halo keeps the plane readable where it hangs over a photo. */
+.route__plane { position: absolute; left: -8px; top: -7px; width: 16px; height: 16px; overflow: visible; fill: var(--ink); stroke: var(--white); stroke-width: 3.5px; stroke-linejoin: round; paint-order: stroke; transition: scale .25s var(--ease); }
+.route.is-back .route__plane { scale: -1 1; }
+
+/* Pins: each destination card is a holiday photo pinned to the board. */
+.place .ring, .dest .ring { position: relative; }
+.pin { position: absolute; z-index: 3; left: calc(50% - 13px); top: -16px; width: 26px; height: 34px; transform-origin: 50% 100%; pointer-events: none; }
+.pin svg { width: 100%; height: 100%; overflow: visible; filter: drop-shadow(0 3px 2px color-mix(in srgb, var(--ink) 28%, transparent)); }
+
+/* Hover: the cabin window turns into a polaroid, lifted off the board. */
+@media (hover: hover) {
+  .place .ring, .dest .ring, .place .win, .dest .win { transition: border-radius .32s var(--ease), background-color .32s, transform .32s var(--ease); }
+  /* The polaroid's thick bottom edge and its lift shadow live on a layer that only fades. */
+  .place .ring::before, .dest .ring::before { content: ''; position: absolute; inset: 0; border-radius: inherit; box-shadow: 0 20px 0 var(--white), 0 34px 34px -18px color-mix(in srgb, var(--ink) 38%, transparent); opacity: 0; transition: opacity .32s var(--ease); pointer-events: none; }
+  .place a:hover .ring, .place a:focus-visible .ring, .dest:hover .ring, .dest:focus-visible .ring { border-radius: 6px; background: var(--white); transform: translateY(-10px) rotate(var(--tilt, -2deg)); }
+  .place a:hover .ring::before, .place a:focus-visible .ring::before, .dest:hover .ring::before, .dest:focus-visible .ring::before { opacity: 1; }
+  .place a:hover .win, .place a:focus-visible .win, .dest:hover .win, .dest:focus-visible .win { border-radius: 3px; }
+  .place:nth-child(even), .dests > li:nth-child(even) { --tilt: 2deg; }
+  /* Keyboard focus gets the polaroid at once: focus states never fade in. */
+  .place a:focus-visible .ring, .place a:focus-visible .win, .place a:focus-visible .ring::before, .dest:focus-visible .ring, .dest:focus-visible .win, .dest:focus-visible .ring::before { transition: none; }
+  .dest:hover .shade { transform: translateY(-101%); }
+}
+
+/* Passport stamp. Uppercase and spacing copy real rubber stamps. */
+.stamp { position: absolute; z-index: 4; display: grid; justify-items: center; padding: 8px 12px; border: 2px solid currentColor; border-radius: 12px; outline: 1px solid currentColor; outline-offset: 3px; background: var(--canvas); color: var(--forest); text-align: center; line-height: 1.1; rotate: -8deg; pointer-events: none; }
+.stamp small { font-size: 12px; font-weight: 600; }
+.stamp b { font-size: 18px; font-weight: 700; font-stretch: 118%; letter-spacing: -.01em; }
+.view figure { position: relative; }
+.stamp--view { top: 20px; right: 20px; }
+.stamp--view b { font-size: 22px; }
+
+/* Boarding pass: the closing card becomes a ticket, stub and all. */
+.ready__card.pass { filter: drop-shadow(0 18px 24px color-mix(in srgb, var(--ink) 22%, transparent)); --stub: 320px; display: grid; grid-template-columns: 1fr var(--stub); gap: 0; padding: 0; align-items: stretch;
+  -webkit-mask: radial-gradient(circle at calc(100% - var(--stub)) 0, transparent 13px, var(--ink) 14px) top / 100% 51% no-repeat, radial-gradient(circle at calc(100% - var(--stub)) 100%, transparent 13px, var(--ink) 14px) bottom / 100% 51% no-repeat;
+  mask: radial-gradient(circle at calc(100% - var(--stub)) 0, transparent 13px, var(--ink) 14px) top / 100% 51% no-repeat, radial-gradient(circle at calc(100% - var(--stub)) 100%, transparent 13px, var(--ink) 14px) bottom / 100% 51% no-repeat; }
+.pass__main { padding: 32px 40px; }
+.pass__label { margin-bottom: 12px; font-size: 14px; font-weight: 600; color: var(--muted); }
+.pass__meta { display: flex; flex-wrap: wrap; gap: 12px 40px; margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--line); }
+.pass__meta dt { font-size: 13px; color: var(--muted); }
+.pass__meta dd { font-size: 16px; font-weight: 600; }
+.pass__stub { position: relative; display: flex; flex-direction: column; justify-content: flex-end; gap: 20px; padding: 32px; border-left: 2px dashed var(--line-2); }
+.pass__code { display: block; width: 62%; height: 40px; background: repeating-linear-gradient(90deg, var(--ink) 0 2px, transparent 2px 5px, var(--ink) 5px 6px, transparent 6px 9px, var(--ink) 9px 12px, transparent 12px 14px, var(--ink) 14px 15px, transparent 15px 19px); }
+.pass .stamp { top: 22px; right: 26px; }
+.pass .stamp b { font-size: 16px; }
+.pass .btn { align-self: stretch; }
+
+/* Paper plane trail beside the places heading. */
+.places__h { display: flex; align-items: flex-end; gap: 32px; }
+.trail { flex: 1; min-width: 0; max-width: 560px; height: auto; overflow: visible; }
+.trail__line, .trail__draw { fill: none; stroke-linecap: round; }
+.trail__line { stroke: var(--trail-ink); stroke-width: 2; stroke-dasharray: 2 9; }
+.trail__draw { stroke: var(--white); stroke-width: 8; }
+.trail__plane { fill: var(--white); stroke: var(--ink); stroke-width: 1.5; stroke-linejoin: round; visibility: hidden; }
+.trail__fold { fill: var(--line); }
+
+/* Clouds sitting on the edge of the first sheet, as if the page rose out of them. Desktop only. */
+.edge-clouds { --cloud-shade: var(--white); position: absolute; left: 0; right: 0; top: 0; height: 0; pointer-events: none; }
+.edge-clouds svg { position: absolute; left: var(--x); bottom: calc(var(--w) * -.05 - 2px); width: var(--w); height: auto; fill: var(--white); }
+
+@media (prefers-reduced-motion: no-preference) {
+  @media (hover: hover) {
+    .btn--fly:hover::after, .btn--send:hover::after { animation: fly-off .6s var(--ease); }
+  }
+  .js [data-reveal] .pin { opacity: 0; }
+  .js [data-reveal].is-in .pin { animation: pin-drop .75s calc(var(--i, 0) * 120ms + 150ms) both; }
+  .js .pass[data-reveal] .stamp { opacity: 0; }
+  .js .pass[data-reveal].is-in .stamp { animation: stamp-in .45s .4s cubic-bezier(.3, .7, .4, 1) both; }
+  .stamp.is-stamping { animation: stamp-in .42s cubic-bezier(.3, .7, .4, 1) both; }
+}
+@keyframes fly-off {
+  0% { transform: none; }
+  45% { transform: translate(18px, -12px) rotate(-14deg); opacity: 0; }
+  46% { transform: translate(-18px, 10px); opacity: 0; }
+  100% { transform: none; opacity: 1; }
+}
+@keyframes pin-drop {
+  0% { opacity: 0; transform: translateY(-56px); animation-timing-function: cubic-bezier(.5, 0, 1, .6); }
+  50% { opacity: 1; transform: translateY(0) scale(1.08, .88); animation-timing-function: ease-out; }
+  68% { transform: translateY(-10px); animation-timing-function: ease-in; }
+  84% { transform: translateY(0) scale(1.03, .95); animation-timing-function: ease-out; }
+  92% { transform: translateY(-2px); }
+  100% { opacity: 1; transform: none; }
+}
+@keyframes stamp-in {
+  0% { opacity: 0; transform: scale(1.9); }
+  55% { opacity: 1; transform: scale(.94); }
+  78% { transform: scale(1.03); }
+  100% { opacity: 1; transform: none; }
+}
+
+@media (max-width: 900px) {
+  .edge-clouds { display: none; }
+  .ready__card.pass { --stub-h: 176px; grid-template-columns: 1fr; padding: 0;
+    -webkit-mask: radial-gradient(circle at 0 calc(100% - var(--stub-h)), transparent 13px, var(--ink) 14px) left / 51% 100% no-repeat, radial-gradient(circle at 100% calc(100% - var(--stub-h)), transparent 13px, var(--ink) 14px) right / 51% 100% no-repeat;
+    mask: radial-gradient(circle at 0 calc(100% - var(--stub-h)), transparent 13px, var(--ink) 14px) left / 51% 100% no-repeat, radial-gradient(circle at 100% calc(100% - var(--stub-h)), transparent 13px, var(--ink) 14px) right / 51% 100% no-repeat; }
+  .pass__main { padding: 24px 24px 28px; }
+  .pass__meta { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px 20px; }
+  .pass__stub { height: var(--stub-h); padding: 24px; border-left: 0; border-top: 2px dashed var(--line-2); }
+  .pass .stamp { top: 16px; right: 18px; }
+  .stamp--view { top: 14px; right: 14px; }
+  .stamp--view b { font-size: 18px; }
+}
+@media (max-width: 640px) {
+  .places__h { flex-direction: column; align-items: stretch; gap: 12px; }
+  .trail { max-width: none; }
+}
+
+/* Quiet button: the second action in a block, never competing with the green one. */
+.btn--quiet { background: transparent; color: var(--ink); border: 1.5px solid var(--ink); }
+.btn--quiet:hover { background: var(--ink); color: var(--white); }
+.btn--quiet:active { background: var(--forest); color: var(--white); }
+.btn[aria-disabled="true"], .btn:disabled { opacity: .55; cursor: not-allowed; transform: none; }
+.btn--quiet[aria-disabled="true"]:hover { background: transparent; color: var(--ink); }
+
+/* Captain's pick: a slot-machine spin through the activities that lands on one. */
+.acts__h { display: grid; justify-items: start; gap: 16px; }
+.pick[hidden], .bag[hidden], .pack__done[hidden], .stamp[hidden] { display: none; }
+.pick__out { min-height: 1.5em; font-size: 15px; color: var(--muted); }
+.pick__out:empty { min-height: 0; }
+.stamp--pick { top: 24px; left: 24px; }
+.stamp--pick b { font-size: 24px; }
+
+/* Mission as a packing list: ticking an item fills the suitcase. */
+.mission__h { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 24px 48px; }
+.mission__lead { margin-top: 12px; max-width: 38ch; color: var(--muted); }
+.bag { display: flex; align-items: center; gap: 16px; }
+.bag__icon { width: 64px; height: 60px; flex: none; overflow: visible; }
+.bag__handle { fill: none; stroke: var(--ink); stroke-width: 3; }
+.bag__shell { fill: var(--white); stroke: var(--ink); stroke-width: 3; }
+.bag__fill { fill: var(--green); transform-box: fill-box; transform-origin: 50% 100%; transform: scaleY(var(--packed, 0)); transition: transform .35s var(--ease); }
+.bag__strap { fill: none; stroke: var(--ink); stroke-opacity: .22; stroke-width: 3; }
+.bag__count { font-weight: 600; font-variant-numeric: tabular-nums; }
+.bag .btn--quiet { margin-top: 8px; min-height: 44px; }
+.mission .pack li { padding: 0; }
+.pack__i { display: flex; align-items: flex-start; gap: 16px; min-height: 44px; padding: 20px 0 24px; cursor: pointer; }
+.pack__i input { -webkit-appearance: none; appearance: none; flex: none; display: grid; place-items: center; width: 28px; height: 28px; margin: 0; border: 2px solid var(--ink); border-radius: 8px; background: var(--white); cursor: pointer; transition: background-color .2s, border-color .2s, transform .15s var(--ease); }
+.pack__i input::before { content: ''; width: 16px; height: 16px; background: var(--ink); -webkit-mask: var(--tick) center / contain no-repeat; mask: var(--tick) center / contain no-repeat; transform: scale(0); transition: transform .2s var(--ease); }
+.pack__i:hover input { border-color: var(--green-deep); }
+.pack__i input:active { transform: scale(.88); }
+.pack__i input:checked { background: var(--green); border-color: var(--green-deep); }
+.pack__i input:checked::before { transform: scale(1); }
+.pack__done { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 32px; padding: 24px 28px; border-radius: var(--r-l); background: var(--forest); color: var(--white); }
+.pack__done p { font-size: clamp(20px, 2vw, 26px); line-height: 1.2; font-weight: 600; font-stretch: 112%; letter-spacing: -.02em; }
+
+/* Arrivals board: the site's own figures flip in like a split-flap board. */
+.arrivals { padding: 4px 28px 8px; border-radius: var(--r-l); background: var(--ink); color: var(--canvas); }
+.arrivals__top { display: flex; justify-content: space-between; gap: 16px; padding: 16px 0 12px; font-size: 14px; color: var(--on-ink-muted); }
+.facts .arrivals dl > div { align-items: center; padding: 20px 0; border-top: 1px solid var(--ink-line); }
+.facts .arrivals dt { padding: 0; font-size: 18px; color: var(--canvas); }
+.facts .arrivals dd { font-size: clamp(44px, 5.2vw, 76px); letter-spacing: 0; }
+.flaps { display: flex; gap: .08em; }
+.flap { position: relative; display: grid; place-items: center; width: .74em; height: 1.14em; overflow: hidden; border-radius: .12em; background: var(--ink-2); line-height: 1; }
+.flap::after { content: ''; position: absolute; left: 0; right: 0; top: 50%; height: 2px; margin-top: -1px; background: var(--ink); }
+.flap--sym { width: .62em; color: var(--lime); }
+.flap__c { display: block; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .bag.is-full .bag__icon { animation: bag-hop .55s var(--ease); }
+  .pack__done:not([hidden]) { animation: rise .42s var(--ease) both; }
+}
+@keyframes bag-hop {
+  0% { transform: none; }
+  35% { transform: translateY(-8px) rotate(-6deg); }
+  70% { transform: translateY(0) rotate(3deg); }
+  100% { transform: none; }
+}
+@keyframes rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+
+@media (max-width: 900px) {
+  .acts.is-picking .act[aria-current] .act__thumb, .acts.is-picked .act[aria-current] .act__thumb { outline: 4px solid var(--lime); outline-offset: -4px; }
+  .act { position: relative; }
+  .act .stamp--pick { top: 12px; left: 8px; padding: 4px 8px; }
+  .act .stamp--pick b { font-size: 16px; }
+  .arrivals { padding-inline: 20px; }
+  .facts .arrivals dl > div { align-items: flex-start; }
+}
+
 @media (prefers-reduced-motion: reduce) {
+  .board { display: none !important; }
   *, *::before, *::after { animation: none !important; transition-duration: .01ms !important; }
   .open { height: auto; }
   .open__pin { position: relative; height: auto; min-height: 0; overflow: visible; }

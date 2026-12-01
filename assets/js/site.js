@@ -4,6 +4,38 @@
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const still = matchMedia('(prefers-reduced-motion: reduce)');
 
+  /* Home: boarding intro. The CSS runs and hides it on its own; this sizes the zoom,
+     lets visitors skip, and removes it afterwards. */
+  const board = $('[data-board]');
+  const root = document.documentElement;
+  if (board && root.classList.contains('boarding')) {
+    // Smallest scale at which the window shape covers the viewport corners, plus a margin.
+    const win = $('.board__win', board);
+    const w = win.offsetWidth / 2;
+    const h = win.offsetHeight / 2;
+    const rx = w * 0.92; // --win radius is 46% / 33% of the full box
+    const ry = h * 0.66;
+    const covers = (s) => {
+      const x = innerWidth / 2 / s - (w - rx);
+      const y = innerHeight / 2 / s - (h - ry);
+      return x <= 0 || y <= 0 || (x / rx) ** 2 + (y / ry) ** 2 <= 1;
+    };
+    let zoom = 1;
+    while (!covers(zoom) && zoom < 40) zoom += 0.1;
+    board.style.setProperty('--zoom', (zoom * 1.08).toFixed(2));
+
+    const skipEvents = ['wheel', 'touchmove', 'keydown'];
+    const end = () => {
+      root.classList.remove('boarding');
+      board.remove();
+      skipEvents.forEach((ev) => removeEventListener(ev, onInput));
+    };
+    const onInput = (e) => { if (e.type !== 'keydown' || e.key === 'Escape') end(); };
+    skipEvents.forEach((ev) => addEventListener(ev, onInput, { passive: true }));
+    $('[data-board-skip]', board).addEventListener('click', end);
+    board.addEventListener('animationend', (e) => { if (e.target === board) end(); });
+  }
+
   /* Navigation */
   const toggles = $$('.nav__t');
   const closeSubs = (but) => toggles.forEach((t) => t !== but && t.setAttribute('aria-expanded', 'false'));
@@ -27,6 +59,74 @@
     matchMedia('(min-width: 1080px)').addEventListener('change', (e) => { if (e.matches && menu.open) menu.close(); });
   }
 
+  /* Scroll progress as a flight route in the nav bar; the plane turns round when you scroll back up. */
+  const bar = $('.bar');
+  if (bar) {
+    const route = document.createElement('span');
+    route.className = 'route';
+    route.setAttribute('aria-hidden', 'true');
+    route.innerHTML = '<span class="route__done"></span><svg class="route__plane" viewBox="0 0 24 24"><path d="M22 12c0-.9-.7-1.4-1.6-1.4H15L10.2 3H8l2.6 7.6H5.4L3.6 8H2l1.1 4L2 16h1.6l1.8-2.6h5.2L8 21h2.2l4.8-7.6h5.4c.9 0 1.6-.5 1.6-1.4z"/></svg>';
+    bar.append(route);
+    const plane = $('.route__plane', route);
+    let last = scrollY;
+    let queued = false;
+    const draw = () => {
+      queued = false;
+      const max = document.documentElement.scrollHeight - innerHeight;
+      const p = max > 0 ? Math.min(1, Math.max(0, scrollY / max)) : 0;
+      route.style.setProperty('--p', p.toFixed(4));
+      plane.style.translate = `${(p * route.clientWidth).toFixed(1)}px 0`;
+      if (Math.abs(scrollY - last) > 4) {
+        route.classList.toggle('is-back', scrollY < last);
+        last = scrollY;
+      }
+    };
+    addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(draw); } }, { passive: true });
+    addEventListener('resize', draw);
+    draw();
+  }
+
+  /* Destination cards get a pin. Pins and the boarding-pass stamp land when their block scrolls into view. */
+  const pinSvg = '<svg viewBox="0 0 26 34"><path d="M13 1C6.4 1 1 6.2 1 12.6 1 21.3 13 33 13 33s12-11.7 12-20.4C25 6.2 19.6 1 13 1z" style="fill:var(--green);stroke:var(--green-deep)" stroke-width="1.5"/><circle cx="13" cy="12.5" r="4.5" style="fill:var(--white)"/></svg>';
+  $$('.places__row, .dests').forEach((row) => {
+    row.setAttribute('data-reveal', '');
+    $$('.ring', row).forEach((ring, i) => {
+      const pin = document.createElement('span');
+      pin.className = 'pin';
+      pin.setAttribute('aria-hidden', 'true');
+      pin.style.setProperty('--i', i);
+      pin.innerHTML = pinSvg;
+      ring.prepend(pin);
+    });
+  });
+  const seen = new IntersectionObserver((es) => es.forEach((e) => {
+    if (!e.isIntersecting) return;
+    e.target.classList.add('is-in');
+    seen.unobserve(e.target);
+  }), { threshold: 0.25 });
+  $$('[data-reveal]').forEach((el) => seen.observe(el));
+
+  /* Home: paper plane trail. Drawn in full by default; the motion block below flies it once. */
+  let flyTrail = null;
+  const trail = $('[data-trail]');
+  if (trail) {
+    const line = $('.trail__line', trail);
+    const mask = $('.trail__draw', trail);
+    const paper = $('.trail__plane', trail);
+    const len = line.getTotalLength();
+    mask.style.strokeDasharray = len;
+    flyTrail = (t) => {
+      const d = len * t;
+      const a = line.getPointAtLength(Math.max(0, d - 1));
+      const b = line.getPointAtLength(Math.min(len, d + 1));
+      const at = line.getPointAtLength(d);
+      paper.setAttribute('transform', `translate(${at.x} ${at.y}) rotate(${(Math.atan2(b.y - a.y, b.x - a.x) * 180) / Math.PI})`);
+      mask.style.strokeDashoffset = len * (1 - t);
+    };
+    flyTrail(1);
+    paper.style.visibility = 'visible';
+  }
+
   /* Home: activities list drives the sticky photo */
   const acts = $$('.act');
   const frames = $$('[data-acts-frame] img');
@@ -35,11 +135,139 @@
       acts.forEach((a, k) => (k === i ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current')));
       frames.forEach((f, k) => f.classList.toggle('is-on', k === i));
     };
-    const mid = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) setAct(acts.indexOf(e.target)); }), { rootMargin: '-48% 0px -48% 0px' });
+    let spinning = false;
+    let held = false; // after a pick, scrolling the pick into view must not move the highlight
+    const release = () => { held = false; };
+    const mid = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting && !spinning && !held) setAct(acts.indexOf(e.target)); }), { rootMargin: '-48% 0px -48% 0px' });
     acts.forEach((a, i) => {
       mid.observe(a);
-      ['pointerenter', 'focus', 'click'].forEach((ev) => a.addEventListener(ev, () => setAct(i)));
+      ['pointerenter', 'focus'].forEach((ev) => a.addEventListener(ev, () => { if (!spinning && !held) setAct(i); }));
+      a.addEventListener('click', () => { if (!spinning) { held = false; setAct(i); } });
     });
+
+    /* Captain's pick: spin once round the list, slow down, land on a random activity and stamp it. */
+    const pick = $('[data-pick]');
+    if (pick) {
+      const section = pick.closest('.acts');
+      const out = $('[data-pick-out]');
+      const stamp = $('[data-pick-stamp]');
+      const frame = $('[data-acts-frame]');
+      const wide = matchMedia('(min-width: 901px)');
+      let last = -1;
+      pick.hidden = false;
+      const land = (i) => {
+        spinning = false;
+        held = true;
+        ['wheel', 'touchstart', 'keydown', 'pointerdown'].forEach((ev) => addEventListener(ev, release, { once: true, passive: true }));
+        setAct(i);
+        const name = $('b', acts[i]).textContent;
+        $('[data-pick-name]', stamp).textContent = name;
+        (wide.matches ? frame : acts[i]).append(stamp);
+        stamp.hidden = false;
+        stamp.classList.remove('is-stamping');
+        void stamp.offsetWidth; // restart the stamp animation
+        stamp.classList.add('is-stamping');
+        out.textContent = `Captain’s pick: ${name}. Excellent choice, if we say so ourselves.`;
+        section.classList.replace('is-picking', 'is-picked');
+        pick.removeAttribute('aria-disabled');
+        const r = acts[i].getBoundingClientRect();
+        if (r.top < 100 || r.bottom > innerHeight) acts[i].scrollIntoView({ block: 'center', behavior: still.matches ? 'auto' : 'smooth' });
+      };
+      pick.addEventListener('click', () => {
+        if (spinning) return;
+        let target;
+        do { target = Math.floor(Math.random() * acts.length); } while (target === last);
+        last = target;
+        stamp.hidden = true;
+        out.textContent = '';
+        section.classList.remove('is-picked');
+        section.classList.add('is-picking');
+        if (still.matches) { land(target); return; }
+        spinning = true;
+        pick.setAttribute('aria-disabled', 'true');
+        let at = Math.max(0, acts.findIndex((a) => a.hasAttribute('aria-current')));
+        const steps = acts.length + ((target - at + acts.length) % acts.length || acts.length);
+        let k = 0;
+        const tick = () => {
+          k += 1;
+          at = (at + 1) % acts.length;
+          setAct(at);
+          if (k >= steps) { land(target); return; }
+          setTimeout(tick, 40 + (k / steps) ** 2 * 230);
+        };
+        tick();
+      });
+    }
+  }
+
+  /* Home: the mission as a packing list. Ticking items fills the suitcase; a full one says so. */
+  const pack = $('[data-pack]');
+  if (pack) {
+    const boxes = $$('input', pack);
+    const bag = $('[data-bag]');
+    const count = $('[data-bag-count]');
+    const unpack = $('[data-unpack]');
+    const done = $('[data-pack-done]');
+    bag.hidden = false;
+    const update = () => {
+      const n = boxes.filter((b) => b.checked).length;
+      const full = n === boxes.length;
+      bag.style.setProperty('--packed', (n / boxes.length).toFixed(3));
+      count.textContent = full ? 'Suitcase full' : `${n} of ${boxes.length} packed`;
+      unpack.hidden = n === 0;
+      bag.classList.toggle('is-full', full);
+      done.hidden = !full;
+    };
+    boxes.forEach((b) => b.addEventListener('change', update));
+    unpack.addEventListener('click', () => {
+      boxes.forEach((b) => { b.checked = false; });
+      update();
+      boxes[0].focus();
+    });
+    update();
+  }
+
+  /* Home: arrivals board. Plain figures without script; with it, each character sits on a tile
+     and the digits flip through a few values before settling, once, when the board is in view. */
+  const arrivals = $('[data-arrivals]');
+  if (arrivals) {
+    $$('[data-flap]', arrivals).forEach((dd) => {
+      const text = dd.textContent.trim();
+      const sr = document.createElement('span');
+      sr.className = 'sr';
+      sr.textContent = text;
+      const row = document.createElement('span');
+      row.className = 'flaps';
+      row.setAttribute('aria-hidden', 'true');
+      [...text].forEach((ch) => {
+        const tile = document.createElement('span');
+        tile.className = ch === '+' ? 'flap flap--sym' : 'flap';
+        tile.dataset.ch = ch;
+        tile.innerHTML = '<span class="flap__c"></span>';
+        tile.firstChild.textContent = ch;
+        row.append(tile);
+      });
+      dd.replaceChildren(sr, row);
+    });
+    const digits = $$('.flap', arrivals).filter((t) => /\d/.test(t.dataset.ch));
+    if (!still.matches) {
+      digits.forEach((t) => { t.firstChild.textContent = '0'; });
+      const watch = new IntersectionObserver((es) => {
+        if (!es[0].isIntersecting) return;
+        watch.disconnect();
+        digits.forEach((t, i) => {
+          const c = t.firstChild;
+          let left = 5 + (i % 4) + Math.floor(Math.random() * 4);
+          const flip = () => {
+            c.textContent = left > 0 ? String(Math.floor(Math.random() * 10)) : t.dataset.ch;
+            c.animate([{ transform: 'perspective(240px) rotateX(-80deg)', opacity: 0.5 }, { transform: 'none', opacity: 1 }], { duration: 90, easing: 'ease-out' });
+            if (left-- > 0) setTimeout(flip, 75);
+          };
+          setTimeout(flip, i * 45);
+        });
+      }, { threshold: 0.4 });
+      watch.observe(arrivals);
+    }
   }
 
   /* Home: Inspira moment seats */
@@ -56,8 +284,16 @@
     const tabs = $$('[data-gal-tabs] [role="tab"]');
     const shots = (id) => $$(`#${id} [data-trip]`);
     let region = 'asia';
+    const stamp = $('[data-view-stamp]');
     const show = (btn) => {
       const [title, ...rest] = btn.getAttribute('aria-label').split(', ');
+      if (stamp) {
+        const tab = tabs.find((t) => t.getAttribute('aria-controls') === region);
+        $('[data-view-region]', stamp).textContent = tab.textContent.replace('Gallery ', '');
+        stamp.classList.remove('is-stamping');
+        void stamp.offsetWidth; // restart the stamp animation on every pick
+        stamp.classList.add('is-stamping');
+      }
       shots(region).forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
       view.src = `assets/img/trips/${btn.dataset.trip}.webp`;
       view.alt = `${title} group, ${rest.join(', ')}`;
@@ -272,6 +508,10 @@
         const d = [40, 130, 0][Number(col.dataset.col)];
         gsap.fromTo(col, { y: d }, { y: -d * 0.4, ease: 'none', scrollTrigger: { trigger: col.parentElement, start: 'top bottom', end: 'bottom top', scrub: true } });
       });
+      // Clouds on the first sheet's edge drift apart as the hero scrolls away.
+      $$('[data-cloud]').forEach((c) => {
+        gsap.fromTo(c, { x: 0 }, { x: Number(c.dataset.cloud), ease: 'none', scrollTrigger: { trigger: '.about', start: 'top bottom', end: 'top top', scrub: true } });
+      });
       const cards = $$('.vcard');
       cards.slice(0, -1).forEach((card, i) => {
         gsap.to(card, { scale: 0.95 - (1 - i) * 0.02, ease: 'none', scrollTrigger: { trigger: cards[i + 1], start: 'top 85%', end: 'top 20%', scrub: true } });
@@ -307,6 +547,11 @@
     $$('[data-stagger]').forEach((list) => {
       gsap.from(list.children, { opacity: 0, y: 24, duration: 0.5, ease: 'power3.out', stagger: 0.05, clearProps: 'opacity,transform', scrollTrigger: { trigger: list, start: 'top 86%', once: true } });
     });
+    if (flyTrail) {
+      const flight = { t: 0 };
+      flyTrail(0);
+      ScrollTrigger.create({ trigger: '[data-trail]', start: 'top 85%', once: true, onEnter: () => gsap.to(flight, { t: 1, duration: 1.8, ease: 'power1.inOut', onUpdate: () => flyTrail(flight.t) }) });
+    }
     $$('[data-count]').forEach((el) => {
       const n = { v: 0 };
       gsap.to(n, { v: Number(el.dataset.count), duration: 1.1, ease: 'power2.out', onUpdate: () => { el.textContent = Math.round(n.v); }, scrollTrigger: { trigger: el, start: 'top 90%', once: true } });
