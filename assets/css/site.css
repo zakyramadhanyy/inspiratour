@@ -466,7 +466,7 @@ html.lenis, html.lenis body { height: auto; }
 .splash__s { clip-path: inset(0 67.4% 0 17.6%); transform-origin: 26% 50%; animation: splash-s .7s var(--ease) both; }
 .splash__word { clip-path: inset(0 67.4% 34% 17.6%); animation: splash-word .8s .45s cubic-bezier(.65, 0, .35, 1) both; }
 .splash__tag { clip-path: inset(66% 0 0 36%); animation: splash-tag .6s 1.15s var(--ease) both; }
-.splash__skip { position: absolute; right: 24px; bottom: max(24px, env(safe-area-inset-bottom)); animation: splash-tag .4s .3s both; }
+.splash__skip { display: none; } /* hidden on request; Escape, scroll or swipe still skip the intro */
 @keyframes splash-s { from { opacity: 0; transform: scale(.7) translateY(6%); } }
 @keyframes splash-word { to { clip-path: inset(0 0 34% 0); } }
 @keyframes splash-tag { from { opacity: 0; transform: translateY(8px); } }
