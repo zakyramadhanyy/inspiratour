@@ -457,7 +457,24 @@ html.lenis, html.lenis body { height: auto; }
   .night .ring { width: 150px; height: 210px; }
 }
 
+/* Opening screen (home, once per session). Built from the logo itself, cut into three parts:
+   the green S swoosh (x 113-209 of 640), the wordmark row (top 66%) and the tagline (bottom right). */
+.splash { display: none; position: fixed; inset: 0; z-index: 200; place-items: center; background: var(--white); }
+.splashing .splash { display: grid; animation: splash-out .5s 2.1s ease-in forwards; }
+.splash__logo { position: relative; width: min(440px, 72vw); aspect-ratio: 640 / 121; animation: splash-lift .5s 2.1s ease-in forwards; }
+.splash__logo img { position: absolute; inset: 0; width: 100%; height: 100%; }
+.splash__s { clip-path: inset(0 67.4% 0 17.6%); transform-origin: 26% 50%; animation: splash-s .7s var(--ease) both; }
+.splash__word { clip-path: inset(0 67.4% 34% 17.6%); animation: splash-word .8s .45s cubic-bezier(.65, 0, .35, 1) both; }
+.splash__tag { clip-path: inset(66% 0 0 36%); animation: splash-tag .6s 1.15s var(--ease) both; }
+.splash__skip { position: absolute; right: 24px; bottom: max(24px, env(safe-area-inset-bottom)); animation: splash-tag .4s .3s both; }
+@keyframes splash-s { from { opacity: 0; transform: scale(.7) translateY(6%); } }
+@keyframes splash-word { to { clip-path: inset(0 0 34% 0); } }
+@keyframes splash-tag { from { opacity: 0; transform: translateY(8px); } }
+@keyframes splash-lift { to { transform: translateY(-12px); } }
+@keyframes splash-out { to { opacity: 0; visibility: hidden; } }
+
 @media (prefers-reduced-motion: reduce) {
+  .splash { display: none !important; }
   *, *::before, *::after { animation: none !important; transition-duration: .01ms !important; }
   .open { height: auto; }
   .open__pin { position: relative; height: auto; min-height: 0; overflow: visible; }

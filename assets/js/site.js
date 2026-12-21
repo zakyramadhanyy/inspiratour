@@ -4,6 +4,27 @@
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const still = matchMedia('(prefers-reduced-motion: reduce)');
 
+  /* Home: opening logo screen. CSS plays it and hides it; this lets visitors skip it and removes it. */
+  const splash = $('[data-splash]');
+  if (splash) {
+    const root = document.documentElement;
+    const skips = ['wheel', 'touchmove', 'keydown'];
+    const end = () => {
+      root.classList.remove('splashing');
+      splash.remove();
+      skips.forEach((ev) => removeEventListener(ev, onInput));
+    };
+    const onInput = (e) => { if (e.type !== 'keydown' || e.key === 'Escape') end(); };
+    if (root.classList.contains('splashing')) {
+      skips.forEach((ev) => addEventListener(ev, onInput, { passive: true }));
+      $('[data-splash-skip]', splash).addEventListener('click', end);
+      splash.addEventListener('animationend', (e) => { if (e.animationName === 'splash-out') end(); });
+      setTimeout(end, 4000); // in case the animation never runs, e.g. a background tab
+    } else {
+      splash.remove();
+    }
+  }
+
   /* Navigation */
   const toggles = $$('.nav__t');
   const closeSubs = (but) => toggles.forEach((t) => t !== but && t.setAttribute('aria-expanded', 'false'));

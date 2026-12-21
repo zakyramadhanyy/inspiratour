@@ -8,7 +8,7 @@
   <meta name="theme-color" content="#F6F4EC">
   <link rel="icon" href="data:,">
   <link rel="preload" href="assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <script>document.documentElement.classList.add('js')</script>
+  <script>document.documentElement.classList.add('js');try{if(!sessionStorage.getItem('inspira-intro')&&!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('splashing');sessionStorage.setItem('inspira-intro','1')}catch(e){}</script>
   <script src="assets/js/gsap.min.js" defer></script>
   <script src="assets/js/ScrollTrigger.min.js" defer></script>
   <script src="assets/js/lenis.min.js" defer></script>
@@ -16,6 +16,14 @@
   <link rel="stylesheet" href="assets/css/site.css">
 </head>
 <body id="top">
+  <div class="splash" data-splash>
+    <div class="splash__logo" aria-hidden="true">
+      <img class="splash__word" src="assets/img/logo.webp" width="640" height="121" alt="">
+      <img class="splash__s" src="assets/img/logo.webp" width="640" height="121" alt="">
+      <img class="splash__tag" src="assets/img/logo.webp" width="640" height="121" alt="">
+    </div>
+    <button class="btn btn--s btn--line splash__skip" type="button" data-splash-skip>Skip intro</button>
+  </div>
   <a class="skip" href="#main">Skip to content</a>
 
   <header class="bar">
