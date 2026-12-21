@@ -617,7 +617,7 @@ html.lenis, html.lenis body { height: auto; }
 .marquee { overflow: hidden; }
 .marquee ul { display: flex; flex-wrap: wrap; gap: 16px; }
 .marquee ul[aria-hidden] { display: none; }
-.clients li { display: flex; align-items: center; justify-content: center; min-width: 160px; height: 88px; padding: 0 32px; border-radius: 16px; border: 1px solid var(--line-2); font-size: 22px; font-weight: 600; white-space: nowrap; }
+.clients li { display: flex; align-items: center; justify-content: center; min-width: 160px; height: 88px; padding: 0 32px; border-radius: 16px; font-size: 22px; font-weight: 600; white-space: nowrap; }
 .clients li img { width: 140px; height: 44px; object-fit: contain; }
 .marquee__btn { justify-self: center; }
 .marquee__btn[hidden] { display: none; }
