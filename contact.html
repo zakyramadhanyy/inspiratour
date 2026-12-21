@@ -9,7 +9,7 @@
   <link rel="icon" href="data:,">
   <link rel="preload" href="assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/css/site.css">
-  <script>document.documentElement.classList.add('js');try{sessionStorage.setItem('inspira-boarded','1')}catch(e){}</script>
+  <script>document.documentElement.classList.add('js')</script>
   <script src="assets/js/gsap.min.js" defer></script>
   <script src="assets/js/ScrollTrigger.min.js" defer></script>
   <script src="assets/js/lenis.min.js" defer></script>
@@ -116,7 +116,7 @@
               <textarea id="msg" name="msg" rows="6" maxlength="2000" aria-describedby="msg-count"></textarea>
               <p class="hint hint--r" id="msg-count" data-count-of="msg">0 / 2000</p>
             </div>
-            <button class="btn btn--send form__send" type="submit">Write the email</button>
+            <button class="btn form__send" type="submit">Write the email</button>
           </form>
 
           <div class="sent" tabindex="-1" hidden data-sent>
@@ -135,7 +135,7 @@
   </main>
 
   <footer class="night dark">
-    <div class="night__row" aria-hidden="true" data-night>
+    <div class="night__row" aria-hidden="true" data-night hidden>
       <div class="ring"><div class="win px" style="--p:8; --pos:20% 40%"><img src="assets/img/asia.webp" width="736" height="1104" alt="" loading="lazy"><span class="shade"></span></div></div>
       <div class="ring"><div class="win px" style="--p:8; --pos:88% 50%"><img src="assets/img/australia.webp" width="1068" height="561" alt="" loading="lazy"><span class="shade"></span></div></div>
       <div class="ring"><div class="win px" style="--p:8; --pos:50% 0%"><img src="assets/img/activities/aurora.webp" width="473" height="709" alt="" loading="lazy"><span class="shade"></span></div></div>
@@ -170,7 +170,7 @@
           </ul>
         </nav>
       </div>
-      <p class="legal"><span>Thanks for flying Inspira Tour. Please take all your memories with you.</span><span>© 2023 Inspiratour. All Rights Reserved</span></p>
+      <p class="legal"><span>© 2023 Inspiratour. All Rights Reserved</span></p>
     </div>
   </footer>
 </body>
